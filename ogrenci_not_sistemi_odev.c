@@ -31,6 +31,20 @@ int main() {
         scanf("%d", &notlar[i]);
 
     }
+    printf("\n");
+    do {
 
+        printf("-------  ÖĞRENCİ NOT SİSTEMİ -------\n");
+        printf("\n");
+        printf("1. NOTLARI LİSTELE\n");
+        printf("2. SINIF ORTALAMASINI HESAPLA\n");
+        printf("3. EN YÜKSEK NOTU BUL\n");
+        printf("4. EN DÜŞÜK NOTU BUL\n");
+        printf("5. GEÇEN VE KALAN ÖĞRENCİ SAYISI\n");
+        printf("İŞLEM SEÇİNİZ: ");
+        scanf("%d", &secim);
+        printf("\n");
+
+    }while (secim !=0);
 
 }
