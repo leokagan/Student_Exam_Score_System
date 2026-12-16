@@ -15,6 +15,4 @@ Bir sınıftaki öğrencilerin sınav notlarını yönetmek, istatistiksel anali
 * Karar Yapıları (`if-else`, `switch-case`)
 * Modüler Fonksiyonlar
 
-## Kurulum ve Çalıştırma
 
-Terminal üzerinden projeyi derleyip çalıştırmak için:
