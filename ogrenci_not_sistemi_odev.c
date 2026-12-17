@@ -118,6 +118,7 @@ void en_dusuk_bul(char isimler[][isim_uzunlugu], int notlar[], int boyut ) {
         }
     }
     printf("EN YUKSEK NOT: %d (%s)\n", notlar[min_index], isimler[min_index]);
+
 }
 
 
