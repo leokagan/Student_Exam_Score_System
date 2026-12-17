@@ -7,6 +7,7 @@ void notlari_Listele(char isimler[][isim_uzunlugu], int notlar[], int boyut);
 float ortalama_Hesapla(int notlar[], int boyut);
 void en_yuksek_bul(char isimler[][isim_uzunlugu], int notlar[], int boyut);
 void en_dusuk_bul(char isimler[][isim_uzunlugu], int notlar[], int boyut );
+void gecen_kalan(char isimler[][isim_uzunlugu], int notlar[], int boyut);
 
 int main() {
     //     GİRİŞ KISMI      //
@@ -44,37 +45,45 @@ int main() {
         printf("2. SINIF ORTALAMASINI HESAPLA\n");
         printf("3. EN YUKSEK NOTU BUL\n");
         printf("4. EN DUSUK NOTU BUL\n");
-        printf("5. GECEN VE KALAN OGRENCI SAYISI\n");
-        printf("  ---  CIKIS ICIN 0 GIRINIZ  ---\n\n");
+        printf("5. GECEN VE KALAN OGRENCI SAYISI\n\n");
+        printf("------  CIKIS ICIN 0 GIRINIZ  -----\n\n");
+
         printf("ISLEM SECINIZ: ");
         scanf("%d", &secim);
         printf("\n");
 
+        //  SECİM  //
+
         switch (secim) {
             case 1:
-                printf("--- OGRENCI NOTLARI ---\n");
+                printf("--- OGRENCI NOTLARI ---\n\n");
                 notlari_Listele(isimler, notlar, ogrenci_sayisi);
                 break;
 
             case 2:
-                printf("--- SINIF ORTALAMASI ---\n");
+                printf("--- SINIF ORTALAMASI ---\n\n");
                 printf("Sinif Ortalamasi: %.2f\n", ortalama_Hesapla(notlar, ogrenci_sayisi));
                 break;
 
             case 3:
-                printf("--- EN YÜKSEK NOT ---\n");
+                printf("--- EN YÜKSEK NOT ---\n\n");
                 en_yuksek_bul(isimler,notlar,ogrenci_sayisi);
                 break;
 
             case 4:
-                printf("--- EN DÜŞÜK NOT ---\n");
+                printf("--- EN DÜŞÜK NOT ---\n\n");
                 en_dusuk_bul(isimler,notlar,ogrenci_sayisi);
                 break;
+
+            case 5:
+                printf("--- GECEN VE KALAN ---\n\n");
+                gecen_kalan(isimler,notlar,ogrenci_sayisi);
+                break;
             case 0:
-                printf("Programdan cikiliyor...\n");
+                printf("PROGRAMDAN ÇIKILIYOR...\n\n");
                 break;
             default:
-                printf("Gecersiz secim! Lutfen 0-5 arasi bir deger giriniz.\n");
+                printf("Gecersiz secim! Lutfen 0-5 arasi bir deger giriniz.\n\n");
         }
         printf("\n");
     } while (secim != 0);
@@ -83,13 +92,15 @@ int main() {
 }
 
 
-
+// NOT LİSTELEME FONKS //
 
 void notlari_Listele(char isimler[][isim_uzunlugu], int notlar[], int boyut) {
     for (int i = 0; i < boyut; i++) {
         printf("%d. %s: %d\n", i + 1, isimler[i], notlar[i]);
     }
 }
+
+//  ORTALAMA HESAPLAMA FONKS  //
 
 float ortalama_Hesapla(int notlar[], int boyut) {
     int toplam = 0;
@@ -99,16 +110,20 @@ float ortalama_Hesapla(int notlar[], int boyut) {
     return (float)toplam / boyut;
 }
 
+// EN YÜKSEK NOTU BULAN FONKS //
+
 void en_yuksek_bul(char isimler[][isim_uzunlugu], int notlar[], int boyut ) {
-    int maxIndex = 0;
+    int max_index = 0;
     int i;
     for ( i = 1; i < boyut; i++) {
-        if (notlar[i] > notlar[maxIndex]) {
-            maxIndex = i;
+        if (notlar[i] > notlar[max_index]) {
+            max_index = i;
         }
     }
-    printf("EN YUKSEK NOT: %d (%s)\n", notlar[maxIndex], isimler[maxIndex]);
+    printf("EN YUKSEK NOT: %d (%s)\n\n", notlar[max_index], isimler[max_index]);
 }
+
+// EN DÜŞÜK NOTU BULAN FONKS  //
 void en_dusuk_bul(char isimler[][isim_uzunlugu], int notlar[], int boyut ) {
     int min_index = 0;
     int i;
@@ -117,8 +132,24 @@ void en_dusuk_bul(char isimler[][isim_uzunlugu], int notlar[], int boyut ) {
             min_index = i;
         }
     }
-    printf("EN YUKSEK NOT: %d (%s)\n", notlar[min_index], isimler[min_index]);
+    printf("EN DÜŞÜK NOT: %d (%s)\n\n", notlar[min_index], isimler[min_index]);
 
+}
+
+// GECEN VE KALAN HESAPLAYAN FONKS//
+void gecen_kalan(char isimler[][isim_uzunlugu], int notlar[], int boyut) {
+    int gecen = 0, kalan = 0, i;
+    for (i = 0; i < boyut; i++) {
+        if (notlar[i] >= Gecme_notu) {
+            printf("[GECTI] %s (%d)\n", isimler[i], notlar[i]);
+            gecen++;
+        } else {
+            printf("[KALDI] %s (%d)\n\n", isimler[i], notlar[i]);
+            kalan++;
+        }
+    }
+    printf("GECEN:  %d\n", gecen);
+    printf("KALDI:  %d\n", kalan);
 }
 
 
