@@ -3,8 +3,7 @@
 ![Language](https://img.shields.io/badge/Language-C-blue)
 ![Version](https://img.shields.io/badge/Version-v1.0.0-green)
 
-> **🇹🇷 Türkçe** | **[🇬🇧 English](#-english)**
-
+> > **🇹🇷 Türkçe** | **[🇬🇧 English](README_EN.md)**
 ---
 
 ## 🇹🇷 Türkçe
